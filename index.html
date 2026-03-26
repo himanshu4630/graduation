@@ -1,0 +1,116 @@
+<div id="container">
+  <div id="text"></div>
+</div>
+
+<div id="final" style="display:none;">
+  <h1>AIIMS Rajkot</h1>
+  <p>Batch of 2020</p>
+  <p class="highlight">Graduating on 13th April 2026</p>
+</div>
+
+<style>
+body {
+  margin: 0;
+  background: #000;
+  color: #f0f0f0;
+  font-family: "Georgia", serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+}
+
+#container {
+  max-width: 650px;
+  padding: 20px;
+}
+
+.line {
+  opacity: 0;
+  transform: translateY(15px);
+  transition: all 1s ease;
+  font-size: 20px;
+  margin: 10px 0;
+}
+
+.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#final {
+  text-align: center;
+  animation: fadeIn 2s ease forwards;
+}
+
+#final h1 {
+  font-size: 32px;
+}
+
+#final p {
+  font-size: 18px;
+  color: #aaa;
+  margin: 6px 0;
+}
+
+.highlight {
+  color: #fff;
+  margin-top: 10px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+</style>
+
+<script>
+const lines = [
+"Batch of 2020",
+"",
+"It feels like we just started.",
+"",
+"New place, new faces...",
+"trying to figure everything out.",
+"",
+"Some days were good.",
+"Some days were really not.",
+"",
+"But somehow, we kept going.",
+"",
+"One exam at a time.",
+"One posting at a time.",
+"",
+"And now…",
+"",
+"we’re here.",
+"",
+"Doctors."
+];
+
+let container = document.getElementById("text");
+let i = 0;
+
+function showLine() {
+  if (i < lines.length) {
+    let div = document.createElement("div");
+    div.className = "line";
+    div.innerText = lines[i];
+    container.appendChild(div);
+
+    setTimeout(() => {
+      div.classList.add("show");
+    }, 50);
+
+    i++;
+    setTimeout(showLine, 900);
+  } else {
+    setTimeout(() => {
+      document.body.innerHTML = document.getElementById("final").outerHTML;
+    }, 1500);
+  }
+}
+
+showLine();
+</script>
